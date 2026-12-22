@@ -1,1 +1,52 @@
 
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Options Cross Scanner</title>
+<style>
+body{background:#090e18;color:#eef4ff;font-family:Arial;margin:20px}
+h1{color:#24d18b}
+.card{background:#111a2a;padding:18px;border-radius:12px;margin:15px 0}
+table{width:100%;border-collapse:collapse}
+td,th{padding:12px;border-bottom:1px solid #344}
+input,select,button{padding:10px;margin:5px;background:#18243a;color:white;border-radius:7px}
+.green{color:#24d18b}
+</style>
+</head>
+<body>
+<h1>Options Cross Scanner</h1>
+<p>Delta Exchange India vs Bybit</p>
+<div class="card">
+<h3>Live Options Scanner</h3>
+<select id="asset">
+<option>BTC</option>
+<option>ETH</option>
+<option>XAUT</option>
+</select>
+<button onclick="scan()">Refresh</button>
+<p id="status">Waiting for API connection...</p>
+</div>
+<table>
+<thead><tr><th>Asset</th><th>Type</th><th>Strike</th><th>Delta Bid</th><th>Delta Ask</th><th>Bybit Bid</th><th>Bybit Ask</th><th>Diff $</th></tr></thead>
+<tbody id="data"></tbody>
+</table>
+<script>
+async function scan(){
+document.getElementById("status").innerText="Fetching market data...";
+try{
+const response=await fetch("/api/scan");
+const result=await response.json();
+document.getElementById("data").innerHTML=result.rows.map(r=>`<tr><td>${r.asset}</td><td>${r.type}</td><td>${r.strike}</td><td>${r.delta_bid}</td><td>${r.delta_ask}</td><td>${r.bybit_bid}</td><td>${r.bybit_ask}</td><td class="green">${r.gross_edge}</td></tr>`).join("");
+document.getElementById("status").innerText="Matched contracts: "+result.counts.matched;
+}catch(e){
+document.getElementById("status").innerText="API connection error";
+}
+}
+scan();
+setInterval(scan,10000);
+</script>
+</body>
+</html>
+
