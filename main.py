@@ -85,6 +85,16 @@ async def scan():
                 p = parse_bybit_symbol(t.get("symbol",""))
                 if p: bybit_map[p] = t
 
+        print("DELTA BTC SAMPLES:")
+print([d.get("symbol") for d in delta_list
+       if "BTC" in str(d.get("symbol"))][:5])
+
+print("BYBIT BTC SAMPLES:")
+print([t.get("symbol") for t in bybit_map.values()
+       if "BTC" in str(t.get("symbol"))][:5])
+
+print("DELTA COUNTS:", delta_counts)
+print("BYBIT COUNTS:", bybit_counts)
         rows = []
         delta_counts = {}
         for d in delta_list:
